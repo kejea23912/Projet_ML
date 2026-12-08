@@ -28,7 +28,7 @@ Les données proviennent de l'enquête nationale sur l'**[« Insertion professio
 1. **Nettoyage et EDA :** typage, valeurs manquantes, distribution de la cible, corrélations, analyse du **biais de sélection** (quelles formations publient un salaire ?).
 2. **Validation sans fuite de données :** une même formation apparaît sur plusieurs années. Un premier découpage aléatoire plaçait 98,4 % des lignes du test dans des formations déjà vues en train. Le découpage final est un `GroupShuffleSplit` (80/20) par groupe établissement × discipline, et la validation croisée utilise un `GroupKFold` (K = 5).
 3. **Pipeline scikit-learn :** imputation, standardisation et encodage one-hot dans un `ColumnTransformer`, ajustés uniquement sur le train.
-4. **Modèles :** baseline (médiane), régression linéaire, Ridge, Lasso, Random Forest ; réglage par `GridSearchCV` (Ridge) et `RandomizedSearchCV` (Random Forest).
+4. **Modèles :** baseline (médiane), régression linéaire, Ridge, Lasso, Random Forest ; réglage par `GridSearchCV` (Ridge) et `RandomizedSearchCV` (Random Forest), affiné par des courbes de validation en validation croisée par groupes pour `alpha` (Ridge, valeur retenue : 38,3) et pour le nombre d'arbres (Random Forest, valeur retenue : 300).
 5. **Interprétation :** comparaison par blocs de variables (académique, géographique, insertion), importance par permutation, erreurs par tranche de salaire et par domaine.
 
 ## Résultats principaux
@@ -38,7 +38,7 @@ Performances sur le jeu de test (1 711 formations inédites) :
 | Modèle | R² | RMSE (€) | MAE (€) |
 |---|---|---|---|
 | Baseline (médiane) | -0,004 | 247,8 | 200,5 |
-| Ridge optimisé | 0,821 | 104,7 | 79,1 |
+| Ridge optimisé | 0,822 | 104,5 | 78,9 |
 | **Random Forest optimisé** | **0,859** | **93,0** | **66,9** |
 
 En validation croisée par groupes, le Random Forest atteint un R² d'environ 0,805 : la performance se situe entre 0,80 et 0,86 selon l'échantillon.
