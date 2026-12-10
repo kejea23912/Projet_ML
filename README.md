@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/ML-scikit--learn-orange?style=flat-square&logo=scikit-learn" alt="scikit-learn"/>
 </p>
 
----
+
 
 ## Problématique
 
@@ -15,13 +15,14 @@
 
 ## Données
 
-Les données proviennent de l'enquête nationale sur l'**[« Insertion professionnelle des diplômés de Master en universités et établissements assimilés »](https://www.data.gouv.fr/datasets/insertion-professionnelle-des-diplomes-de-master-en-universites-et-etablissements-assimil-0)**, produite par le Ministère de l'Enseignement supérieur et de la Recherche (SIES) et publiée sur data.gouv.fr. Une copie figée (5,3 Mo) est conservée dans `data/insertion_master.csv` (téléchargée le 7 décembre 2026) pour garantir la reproductibilité.
-
+Les données proviennent de l'enquête nationale sur l'**[« Insertion professionnelle des diplômés de Master en universités et établissements assimilés »](https://www.data.gouv.fr/datasets/insertion-professionnelle-des-diplomes-de-master-en-universites-et-etablissements-assimil-0)**, produite par le Ministère de l'Enseignement supérieur et de la Recherche (SIES) et publiée sur data.gouv.fr. 
 - **Taille :** 19 603 lignes × 35 colonnes, promotions de 2010 à 2020, observées à 18 et à 30 mois après le diplôme.
 - **Unité d'observation :** une formation (établissement × discipline) pour une année et un délai donnés.
 - **Variable cible :** `salaire_net_median_des_emplois_a_temps_plein` (€/mois). Elle n'est publiée que pour 8 262 lignes (42 %), qui sont les seules conservées ; la cible n'est jamais imputée.
 - **17 variables explicatives :** domaine, discipline, académie, année, délai après le diplôme, indicateurs d'insertion (taux d'insertion, emplois stables, à temps plein, cadres), contexte régional (salaire médian régional, taux de chômage régional, emplois hors région), composition du public (part de femmes, de boursiers) et paramètres de l'enquête (taux et nombre de réponses, poids de la discipline).
 - **Variables écartées :** le salaire brut annuel estimé (fuite de données), les colonnes à plus de 80 % de valeurs manquantes, les quartiles régionaux et les variables redondantes.
+
+Une copie de la base est figée (5,3 Mo) est conservée dans `data/insertion_master.csv` pour garantir la reproductibilité.
 
 ## Méthodologie
 
