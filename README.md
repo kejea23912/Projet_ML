@@ -22,7 +22,7 @@ Les données proviennent de l'enquête nationale sur l'**[« Insertion professio
 - **17 variables explicatives :** domaine, discipline, académie, année, délai après le diplôme, indicateurs d'insertion (taux d'insertion, emplois stables, à temps plein, cadres), contexte régional (salaire médian régional, taux de chômage régional, emplois hors région), composition du public (part de femmes, de boursiers) et paramètres de l'enquête (taux et nombre de réponses, poids de la discipline).
 - **Variables écartées :** le salaire brut annuel estimé (fuite de données), les colonnes à plus de 80 % de valeurs manquantes, les quartiles régionaux et les variables redondantes.
 
-Une copie de la base est figée (5,3 Mo) est conservée dans `data/insertion_master.csv` pour garantir la reproductibilité.
+Une copie figée de la base (5,3 Mo, téléchargée le 7 décembre 2026) est conservée dans `data/insertion_master.csv` pour garantir la reproductibilité.
 
 ## Méthodologie
 
@@ -54,7 +54,7 @@ Réponse à la problématique (Random Forest, R² en validation croisée) :
 | + indicateurs d'insertion | 0,79 |
 | Toutes les variables | 0,81 |
 
-- Le **domaine** est le déterminant le plus informatif pris isolément et figure parmi les cinq premiers déterminants par importance par permutation (son rang exact dépend de la configuration du modèle).
+- Le **domaine** est plus informatif que la localisation, qui seule n'a aucun pouvoir prédictif, et il figure parmi les cinq premiers déterminants par importance par permutation (son rang exact dépend de la configuration du modèle).
 - La **localisation** ne prédit rien seule, mais améliore la prédiction une fois la filière connue ; elle agit surtout par le niveau de salaire régional, peu par l'académie.
 - Les **indicateurs d'insertion** apportent le gain le plus fort, mais ils sont issus de la même enquête que le salaire : ils traduisent des phénomènes concomitants, pas des causes.
 
@@ -92,6 +92,16 @@ uv sync
 
 Ouvrir ensuite `base.ipynb` (VS Code ou JupyterLab, avec le noyau Python de l'environnement `.venv`) et exécuter **Run All**. Les données sont lues dans `data/insertion_master.csv` (si le fichier est absent, le notebook le télécharge depuis data.gouv.fr). Toutes les graines aléatoires sont fixées (`random_state=42`).
 
+## Utilisation de l'IA
+
+Nous avons utilisé l'assistant Claude (Anthropic) comme aide, sous notre responsabilité :
+
+- **Réflexion sur la démarche :** discussion du choix des modèles et des métriques, de la validation par groupes pour éviter la fuite de données et de l'analyse du biais de sélection.
+- **Aide au code :** suggestions pour le pipeline scikit-learn, les courbes de validation et l'importance par permutation. Nous avons exécuté tout le code nous-mêmes et corrigé les erreurs.
+- **Aide à la rédaction :** reformulation des commentaires analytiques et du README, relecture de la cohérence entre les textes et les sorties du notebook, mise en forme de la présentation.
+- **Vérification :** tous les chiffres présentés viennent de l'exécution du notebook (graine fixée, `Restart & Run All`). 
+- **Limites :** l'IA peut se tromper. Chaque résultat et chaque affirmation ont été relus par l'équipe, et les choix finaux restent les nôtres.
+
 ## Auteurs
 
 - **Kenny Jean-Elie**
@@ -99,3 +109,4 @@ Ouvrir ensuite `base.ipynb` (VS Code ou JupyterLab, avec le noyau Python de l'en
 - **Grace Adjamagni**
 
 *Projet réalisé dans le cadre du Master 2 MECEN (Tours), cours de Machine Learning.*
+
